@@ -18,18 +18,6 @@ Harga Waktu adalah aplikasi berbasis Flask yang membantu menghitung berapa jam, 
 
 ---
 
-## 📷 Preview
-
-Tambahkan screenshot aplikasi di sini.
-
-Contoh:
-
-```md
-![Preview](preview.png)
-```
-
----
-
 ## 🛠️ Teknologi
 
 * Python 3
