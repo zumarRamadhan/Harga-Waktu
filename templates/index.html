@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harga Waktu</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body{
+            background:#0d0d0d;
+            color:white;
+            min-height:100vh;
+        }
+
+        .container{
+            display:flex;
+            min-height:100vh;
+        }
+
+        .left-panel{
+            width:50%;
+            padding:60px;
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+
+            background:
+            linear-gradient(
+                135deg,
+                #021f1b 0%,
+                #0b4f43 50%,
+                #1c8a72 100%
+            );
+        }
+
+        .hero-content{
+            margin-top:120px;
+        }
+
+        .hero-content h1{
+            font-size:56px;
+            line-height:1.1;
+            margin-bottom:20px;
+        }
+
+        .hero-content p{
+            font-size:18px;
+            color:rgba(255,255,255,0.8);
+            max-width:450px;
+            line-height:1.7;
+        }
+
+        .steps{
+            display:flex;
+            gap:15px;
+        }
+
+        .step-card{
+            width:150px;
+            height:120px;
+            border-radius:18px;
+            padding:18px;
+            background:rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .step-number{
+            width:32px;
+            height:32px;
+            border-radius:50%;
+            background:white;
+            color:black;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:bold;
+            margin-bottom:12px;
+        }
+
+        .step-title{
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .step-desc{
+            font-size:12px;
+            color:rgba(255,255,255,0.7);
+            margin-top:6px;
+        }
+
+        .right-panel{
+            width:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:40px;
+        }
+
+        .form-card{
+            width:100%;
+            max-width:500px;
+        }
+
+        .form-card h2{
+            text-align:center;
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#999;
+            margin-bottom:35px;
+        }
+
+        .input-group{
+            margin-bottom:18px;
+        }
+
+        .input-group label{
+            display:block;
+            margin-bottom:8px;
+            color:#ddd;
+            font-size:14px;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:14px;
+            border-radius:12px;
+            border:1px solid #333;
+            background:#141414;
+            color:white;
+            font-size:15px;
+        }
+
+        .input-group input:focus{
+            outline:none;
+            border-color:#3ddc97;
+        }
+
+        .btn{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:#3ddc97;
+            color:black;
+            font-weight:700;
+            cursor:pointer;
+            transition:0.3s;
+            margin-top:10px;
+        }
+
+        .btn:hover{
+            transform:translateY(-2px);
+        }
+
+        .result-card{
+            margin-top:25px;
+            padding:25px;
+            border-radius:18px;
+            background:#141414;
+            border:1px solid #262626;
+        }
+
+        .result-card h3{
+            margin-bottom:15px;
+        }
+
+        .result-item{
+            margin-bottom:10px;
+            color:#ddd;
+        }
+
+        .badge{
+            margin-top:15px;
+            padding:10px 15px;
+            display:inline-block;
+            border-radius:30px;
+            font-weight:bold;
+        }
+
+        .green{
+            background:#1f4d35;
+            color:#7fffb5;
+        }
+
+        .yellow{
+            background:#4d4518;
+            color:#ffe56b;
+        }
+
+        .orange{
+            background:#593b14;
+            color:#ffb347;
+        }
+
+        .red{
+            background:#5c1e1e;
+            color:#ff8b8b;
+        }
+
+        @media(max-width:900px){
+
+            .container{
+                flex-direction:column;
+            }
+
+            .left-panel,
+            .right-panel{
+                width:100%;
+            }
+
+            .hero-content{
+                margin-top:40px;
+            }
+
+            .steps{
+                margin-top:30px;
+                flex-wrap:wrap;
+            }
+        }
+        .footer{
+
+        margin-top:0px;
+
+        padding:40px;
+
+        border-top:1px solid #222;
+
+        background:#0a0a0a;
+
+        text-align:center;
+
+    }
+
+    .footer-title{
+
+        font-size:22px;
+
+        font-weight:700;
+
+        margin-bottom:10px;
+
+    }
+
+    .footer-text{
+
+        color:#888;
+
+        max-width:500px;
+
+        margin:auto;
+
+        line-height:1.8;
+
+    }
+
+    .footer-divider{
+
+        width:100px;
+
+        height:1px;
+
+        background:#333;
+
+        margin:25px auto;
+
+    }
+
+    .footer-bottom{
+
+        display:flex;
+
+        justify-content:center;
+
+        gap:25px;
+
+        color:#666;
+
+        font-size:14px;
+
+    }
+
+    @media(max-width:700px){
+
+    .footer-bottom{
+
+        flex-direction:column;
+
+        gap:8px;
+
+    }
+
+    }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="left-panel">
+
+        <div class="hero-content">
+            <h1>💰 Harga Waktu</h1>
+
+            <p>
+                Ubah harga barang menjadi waktu hidup yang harus
+                Anda tukarkan untuk mendapatkannya.
+                Karena setiap pembelian sebenarnya dibayar
+                dengan waktu, bukan hanya uang.
+            </p>
+        </div>
+
+        <div class="steps">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-title">Penghasilan</div>
+                <div class="step-desc">
+                    Masukkan gaji bulanan Anda
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-title">Barang</div>
+                <div class="step-desc">
+                    Isi nama dan harga barang
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-title">Harga Waktu</div>
+                <div class="step-desc">
+                    Lihat waktu yang harus ditukar
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-panel">
+
+        <div class="form-card">
+
+            <h2>Hitung Harga Waktu</h2>
+
+            <p class="subtitle">
+                Masukkan data pekerjaan dan barang yang ingin dibeli
+            </p>
+
+            <form method="POST">
+
+                <div class="input-group">
+                    <label>Gaji Bulanan (Rp)</label>
+                    <input
+                        type="text"
+                        id="gaji"
+                        name="gaji"
+                        placeholder="5.000.000"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label>Jam Kerja per Hari</label>
+                    <input type="number" name="jam_per_hari" value="8" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Hari Kerja per Minggu</label>
+                    <input type="number" name="hari_per_minggu" value="6" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Nama Barang</label>
+                    <input type="text" name="nama_barang" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Harga Barang (Rp)</label>
+                    <input
+                        type="text"
+                        id="harga_barang"
+                        name="harga_barang"
+                        placeholder="10.000"
+                        required>
+                </div>
+
+                <button class="btn" type="submit">
+                    Hitung Harga Waktu
+                </button>
+
+            </form>
+
+            {% if hasil %}
+
+            {% set status = "green" %}
+            {% set text = "🟢 Ringan" %}
+
+            {% if hasil.bulan > 3 %}
+                {% set status = "red" %}
+                {% set text = "🔴 Sangat Mahal" %}
+            {% elif hasil.bulan > 1 %}
+                {% set status = "orange" %}
+                {% set text = "🟠 Mahal" %}
+            {% elif hasil.minggu > 1 %}
+                {% set status = "yellow" %}
+                {% set text = "🟡 Perlu Dipikirkan" %}
+            {% endif %}
+
+            <div class="result-card">
+
+                <h3>{{ hasil.barang }}</h3>
+
+                <div class="result-item">
+                    💵 Harga: Rp{{ hasil.harga }}
+                </div>
+
+                <div class="result-item">
+                    ⏰ {{ hasil.jam }} jam kerja
+                </div>
+
+                <div class="result-item">
+                    📅 {{ hasil.hari }} hari kerja
+                </div>
+
+                <div class="result-item">
+                    🗓️ {{ hasil.minggu }} minggu kerja
+                </div>
+
+                <div class="result-item">
+                    📆 {{ hasil.bulan }} bulan kerja
+                </div>
+
+                <div class="result-item">
+                    💸 {{ hasil.persen_gaji }}% dari gaji bulanan Anda
+                </div>
+
+                <div class="badge {{ status }}">
+                    {{ text }}
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+<footer class="footer">
+
+    <div class="footer-title">
+        💰 Harga Waktu
+    </div>
+
+    <div class="footer-text">
+        Setiap pembelian dibayar dengan waktu,
+        bukan hanya uang.
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 Harga Waktu
+        </span>
+
+        <span>
+            Dibuat oleh Zumar Ramadhan
+        </span>
+
+    </div>
+
+</footer>
+
+<script>
+
+function formatRupiah(input){
+
+    let angka = input.value.replace(/\D/g,'');
+
+    if(angka === ''){
+        input.value = '';
+        return;
+    }
+
+    input.value = new Intl.NumberFormat('id-ID').format(angka);
+}
+
+const gajiInput = document.getElementById('gaji');
+const hargaInput = document.getElementById('harga_barang');
+
+gajiInput.addEventListener('input', function(){
+    formatRupiah(this);
+});
+
+hargaInput.addEventListener('input', function(){
+    formatRupiah(this);
+});
+
+document.querySelector('form').addEventListener('submit', function(){
+
+    gajiInput.value =
+        gajiInput.value.replace(/\./g,'');
+
+    hargaInput.value =
+        hargaInput.value.replace(/\./g,'');
+
+});
+
+</script>
+</body>
+</html>
